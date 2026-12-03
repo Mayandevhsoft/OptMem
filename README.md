@@ -104,3 +104,29 @@ A subagent is not: it must never run `memo`, because it cannot judge what
 is already known, and its notes would arrive duplicated and incorrectly.
 When you spawn one, write: `You are a subagent. Don't run memo.`
 ```
+
+
+## Extending OptMem
+
+OptMem exposes several extension points for customization.
+
+### 1. Custom Filter/Interceptor
+```java
+@Component
+public class MyFilter implements OncePerRequestFilter {
+  // Pre/post processing on every request
+}
+```
+
+### 2. Event Listeners
+```java
+@EventListener
+public void onItemCreated(ItemCreatedEvent e) {
+  // React to domain events
+}
+```
+
+### 3. Property Overrides
+Any Spring property can be overridden via `application-*.yml` or environment variables.
+
+Full guide: [docs/extension-points.md](docs/extension-points.md)
